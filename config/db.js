@@ -1,7 +1,7 @@
-// config/db.js — MySQL connection pool
 
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+
+require('dotenv').config({ override: true });
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,

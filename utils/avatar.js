@@ -1,17 +1,19 @@
-// utils/avatar.js
 
-// Turns "https://github.com/username" into that user's GitHub avatar image URL.
-// Anything that isn't exactly a GitHub profile link returns null (we then show a letter avatar).
-function getGithubAvatarUrl(githubUrl) {
-  if (!githubUrl) return null;
+// Returns a GitHub avatar URL for a given GitHub username.
+function getGithubAvatarUrl(username) {
+  if (!username || typeof username !== 'string') {
+    return null;
+  }
 
-  const match = String(githubUrl)
-    .trim()
-    .match(/^https?:\/\/(?:www\.)?github\.com\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/?$/i);
+  const cleanUsername = username.trim();
 
-  if (!match) return null;
+  if (!/^[a-zA-Z0-9-]+$/.test(cleanUsername)) {
+    return null;
+  }
 
-  return `https://github.com/${match[1]}.png?size=120`;
+  return `https://github.com/${encodeURIComponent(cleanUsername)}.png`;
 }
 
-module.exports = { getGithubAvatarUrl };
+module.exports = {
+  getGithubAvatarUrl
+};
